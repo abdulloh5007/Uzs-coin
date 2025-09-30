@@ -1,0 +1,28 @@
+import * as React from "react"
+
+const MOBILE_BREAKPOINT = 500
+
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState<boolean>(false)
+
+  React.useEffect(() => {
+    const checkDevice = () => {
+       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    }
+    
+    // Initial check
+    checkDevice();
+    
+    // Listener for window resize
+    window.addEventListener('resize', checkDevice);
+    
+    // Cleanup listener
+    return () => {
+      window.removeEventListener('resize', checkDevice);
+    };
+  }, [])
+
+  return isMobile
+}
+
+    

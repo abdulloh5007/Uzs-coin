@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+  /* Changed from Arial to Inter to match layout.tsx */
+}
+
+@layer base {
+  :root {
+    --background: 212 33% 14%; /* Telegram-like Dark Blue */
+    --foreground: 0 0% 98%; /* Off-white */
+    --card: 212 28% 18%; /* Slightly Lighter Dark Blue for cards */
+    --card-foreground: 0 0% 98%;
+    --popover: 215 30% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 209 70% 60%; /* Bright Blue Accent */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 212 28% 25%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 212 28% 22%;
+    --muted-foreground: 220 15% 65%;
+    --accent: 209 70% 60%; /* Same as primary */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 212 28% 25%;
+    --input: 212 30% 20%;
+    --ring: 209 70% 65%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 260 40% 12%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 320 80% 60%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 260 30% 25%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 260 40% 20%;
+    --sidebar-ring: 320 80% 60%;
+  }
+
+  .dark {
+    --background: 212 33% 14%; /* Telegram-like Dark Blue */
+    --foreground: 0 0% 98%; /* Off-white */
+    --card: 212 28% 18%; /* Slightly Lighter Dark Blue for cards */
+    --card-foreground: 0 0% 98%;
+    --popover: 215 30% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 209 70% 60%; /* Bright Blue Accent */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 212 28% 25%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 212 28% 22%;
+    --muted-foreground: 220 15% 65%;
+    --accent: 209 70% 60%; /* Same as primary */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 212 28% 25%;
+    --input: 212 30% 20%;
+    --ring: 209 70% 65%;
+    --sidebar-background: 260 40% 12%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 320 80% 60%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 260 30% 25%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 260 40% 20%;
+    --sidebar-ring: 320 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    /* user-select: none;
+    -webkit-user-select: none;  */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .card-glow-effect {
+    @apply relative overflow-hidden;
+    background: radial-gradient(circle at 20% 20%, hsl(var(--primary) / 0.05), transparent 40%);
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.05);
+  }
+
+  .card-glow-effect::before {
+    content: "";
+    @apply absolute rounded-full pointer-events-none transition-opacity duration-300;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.1), transparent 70%);
+    opacity: 0;
+  }
+
+  .card-glow-effect:hover::before {
+    @apply opacity-100;
+  }
+
+  /*shadow*/
+  .shadow-inner-custom {
+    box-shadow: inset 100px 500px 200px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Hide number input spinners */
+  .hide-number-arrows::-webkit-outer-spin-button,
+  .hide-number-arrows::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+  }
+
+  .hide-number-arrows {
+      -moz-appearance: textfield;
+  }
+
+  /* Hide scrollbar utility */
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+
+  /* New Coin Styles */
+  .coin {
+    @apply relative rounded-full cursor-pointer overflow-hidden;
+    box-shadow: inset -6px -6px 14px rgba(255,255,255,0.4),
+                inset 6px 6px 14px rgba(0,0,0,0.3),
+                0 12px 20px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+  }
+
+  .coin span {
+    @apply select-none absolute inset-0 flex items-center justify-center;
+    background: radial-gradient(circle, rgba(0,0,0,0.55), transparent 90%);
+    text-shadow: 0 2px 3px rgba(0,0,0,0.6);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .dent {
+    @apply absolute rounded-full pointer-events-none;
+    background: radial-gradient(circle, rgba(0,0,0,0.25), transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    z-index: 1;
+    width: 80px;
+    height: 80px;
+  }
+  
+  .coin .dent.pressed {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  
+  .glare {
+    @apply absolute top-0 left-0 w-1/2 h-full bg-white/20 -skew-x-[25deg] pointer-events-none;
+    animation: glare-pass 3s ease-in-out infinite;
+    z-index: 3;
+  }
+
+  /* Particles from new design */
+  .particle {
+    @apply absolute text-2xl font-bold text-white pointer-events-none select-none;
+  }
+
+  .ribbon-wrapper {
+    width: 85px;
+    height: 88px;
+    overflow: hidden;
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    z-index: 40;
+  }
+
+  .ribbon {
+    font-weight: 400;
+    text-align: center;
+    text-shadow: rgba(255,255,255,0.5) 0px 1px 0px;
+    letter-spacing: 1px;
+    transform: rotate(45deg);
+    position: relative;
+    padding: 3px 0;
+    font-size: 10px;
+    left: -5px;
+    top: 15px;
+    width: 120px;
+    color: #fff;
+    box-shadow: 0px 0px 3px rgba(0,0,0,0.3);
+  }
+
+  .ribbon:before, .ribbon:after {
+    content: "";
+    border-top: 3px solid rgba(0,0,0,0.3);
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent; 
+    position: absolute;
+    bottom: -3px;
+  }
+
+  .ribbon:before {
+    left: 0;
+  }
+
+  .ribbon:after {
+    right: 0;
+  }
+  image, img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+  }
+  textarea {
+    resize: none; /* отключает изменение размера */
+  }  
+}
+
+@layer utilities {
+  .animate-coin-click {
+    animation: coin-click-effect 0.2s ease-out;
+  }
+
+  @keyframes coin-click-effect {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(0.92);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes glare-pass {
+    0% {
+      transform: translateX(-150%) skewX(-25deg);
+    }
+
+    100% {
+      transform: translateX(350%) skewX(-25deg);
+    }
+  }
+
+  .animate-glare-pass {
+    animation: glare-pass 3s ease-in-out infinite;
+  }
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }  
+}
